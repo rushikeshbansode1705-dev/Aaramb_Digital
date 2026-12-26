@@ -510,12 +510,14 @@ and change twitter:card to summary_large_image -->
             <p id="scope-err" class="mt-1.5 text-sm font-medium text-red-700 empty:hidden"></p>
           </div>
         </div>
+        <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave this empty<input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
         <button type="submit" class="btn btn-wa mt-7 w-full !min-h-[54px] text-[17px]"><svg class="icon" aria-hidden="true"><use href="#wa"/></svg>Send on WhatsApp</button>
-        <p class="mt-3 text-sm">Opens WhatsApp with your answers filled in. This page doesn't store them.</p>
+        <p class="mt-3 text-sm">Opens WhatsApp with your answers filled in. We also save them so we can contact you about your enquiry.</p>
       </form>
       <div id="done" hidden>
         <h3 id="doneTitle" tabindex="-1" class="font-display text-2xl font-extrabold text-navy focus:outline-none">Your message is ready</h3>
         <p class="mt-2">Press send in WhatsApp to reach us. If WhatsApp didn't open, use the button below or copy the message.</p>
+        <p id="saveStatus" role="status" class="mt-3 text-sm font-medium text-slate-700 empty:hidden"></p>
         <label for="msg" class="mb-1.5 mt-5 block font-semibold text-navy">Your message</label>
         <textarea id="msg" class="field" rows="7" readonly></textarea>
         <div class="mt-4 grid gap-3 sm:grid-cols-2">
@@ -562,7 +564,7 @@ and change twitter:card to summary_large_image -->
 const CONFIG = {
   whatsappNumber: '917420803113',        // country code + number, digits only
   email: 'hello@aarambhdigital.in',
-  akashLiveUrl: 'AKASH_LIVE_URL'         // full address, starting with https://
+  akashLiveUrl: 'https://akashcreation.com/'         // full address, starting with https://
 };
 /* ================================================================== */
 
@@ -702,6 +704,19 @@ $$('.faq-btn').forEach(b => b.addEventListener('click', () => {
 }));
 
 /* ---- Lead form ---- */
+const leadId = crypto.randomUUID ? crypto.randomUUID() : '';   // resending after an edit updates the same row
+async function saveLead(lead) {           // stored by functions/api/lead.js; WhatsApp works even if this fails
+  const status = $('#saveStatus');
+  status.textContent = '';
+  try {
+    const res = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead), keepalive: true });
+    if (!res.ok || !(await res.json()).ok) throw new Error('HTTP ' + res.status);
+    status.textContent = 'We have saved your details too.';
+  } catch (err) {
+    console.warn('Lead not saved:', err.message);
+    status.textContent = "We couldn't save your details here, so please send the WhatsApp message.";
+  }
+}
 const form = $('#leadForm'), done = $('#done');
 const cleanPhone = v => v.replace(/\D/g, '').replace(/^(?:0|91)(?=\d{10}$)/, '');
 const RULES = {
@@ -730,13 +745,15 @@ form.addEventListener('submit', e => {
   const bad = Object.keys(RULES).filter(id => !check(id));
   if (bad.length) return $('#' + bad[0]).focus();
   const v = id => $('#' + id).value.trim();
-  const text = `Hi Aarambh Digital, I'd like a free sample preview for my business.\n\nName: ${v('name')}\nBusiness category: ${v('category') === 'Other' ? v('other') : v('category')}\nPhone / WhatsApp: +91 ${cleanPhone(v('tel'))}\nScope interest: ${v('scope')}`;
+  const category = v('category') === 'Other' ? v('other') : v('category');
+  const text = `Hi Aarambh Digital, I'd like a free sample preview for my business.\n\nName: ${v('name')}\nBusiness category: ${category}\nPhone / WhatsApp: +91 ${cleanPhone(v('tel'))}\nScope interest: ${v('scope')}`;
   $('#msg').value = text;
   $('#reopen').href = waUrl(text);
   $('#copyStatus').textContent = '';
   form.hidden = true; done.hidden = false;
   $('#doneTitle').focus();
   window.open(waUrl(text), '_blank', 'noopener');
+  saveLead({ id: leadId, name: v('name'), category, phone: cleanPhone(v('tel')), scope: v('scope'), website: v('website') });
 });
 $('#edit').addEventListener('click', () => { done.hidden = true; form.hidden = false; $('#name').focus(); });
 $('#copy').addEventListener('click', async () => {
