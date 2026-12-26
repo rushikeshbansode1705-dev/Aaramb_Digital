@@ -1,5 +1,5 @@
 // POST /api/lead: saves one contact form submission to Neon Postgres.
-// Needs the secret DATABASE_URL in Cloudflare Pages settings. Never put it in this file.
+// Needs the secret DATABASE_URL in the Cloudflare Worker settings (Variables and Secrets). Never put it in this file.
 import { neon } from '@neondatabase/serverless';
 
 const SCOPES = ['Starter Live', 'Local Growth', 'Business Plus'];
@@ -7,7 +7,7 @@ const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const reply = (status, body) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 const text = v => (typeof v === 'string' ? v.trim() : '');
 
-export async function onRequestPost({ request, env }) {
+export async function saveLead({ request, env }) {
   // Only accept the form on this same website
   const origin = request.headers.get('Origin');
   if (origin && origin !== new URL(request.url).origin) return reply(403, { ok: false });

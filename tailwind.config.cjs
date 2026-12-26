@@ -1,7 +1,7 @@
-// Only needed if you add new Tailwind classes to index.html. Rebuild styles.css with:
-//   npx tailwindcss@3.4.17 -c tailwind.config.cjs -o styles.css --minify
+// Only needed if you add new Tailwind classes to public/index.html. Rebuild styles.css with:
+//   npx tailwindcss@3.4.17 -c tailwind.config.cjs -o public/styles.css --minify
 module.exports = {
-  content: ['./index.html'],
+  content: ['./public/index.html'],
   theme: { extend: {
     colors: {
       navy: '#0F172A', saffron: '#D97706', ember: '#B45309', mist: '#F8FAFC',

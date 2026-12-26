@@ -705,7 +705,7 @@ $$('.faq-btn').forEach(b => b.addEventListener('click', () => {
 
 /* ---- Lead form ---- */
 const leadId = crypto.randomUUID ? crypto.randomUUID() : '';   // resending after an edit updates the same row
-async function saveLead(lead) {           // stored by functions/api/lead.js; WhatsApp works even if this fails
+async function saveLead(lead) {           // stored by src/lead.js; WhatsApp works even if this fails
   const status = $('#saveStatus');
   status.textContent = '';
   try {
