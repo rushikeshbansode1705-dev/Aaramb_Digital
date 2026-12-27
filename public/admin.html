@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Leads | Aarambh Digital</title>
+<style>
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: #F8FAFC; color: #0F172A; font: 16px/1.5 Inter, system-ui, sans-serif; }
+  main { max-width: 1400px; margin: 0 auto; padding: 32px 16px; }
+  h1 { font-size: 24px; margin: 0; }
+  input, button { font: inherit; border-radius: 8px; padding: 10px 14px; border: 1px solid #94A3B8; background: #fff; color: inherit; }
+  button { cursor: pointer; font-weight: 600; }
+  button:disabled { opacity: .6; cursor: default; }
+  .primary { background: #0F172A; border-color: #0F172A; color: #fff; }
+  :focus-visible { outline: 3px solid #D97706; outline-offset: 2px; }
+  #login { max-width: 360px; margin: 10vh auto 0; display: grid; gap: 16px; }
+  #login label { display: grid; gap: 4px; font-weight: 600; }
+  .error { color: #B91C1C; margin: 0; }
+  .bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 16px; }
+  .bar h1 { margin-right: auto; }
+  #search { width: 100%; }
+  .table { overflow-x: auto; background: #fff; border: 1px solid #E2E8F0; border-radius: 8px; margin-top: 12px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid #E2E8F0; white-space: nowrap; }
+  td.wrap { white-space: normal; min-width: 140px; overflow-wrap: anywhere; }
+  th { font-size: 14px; color: #475569; }
+  tr:last-child td { border-bottom: 0; }
+  td input { width: 220px; }
+  td small { display: block; }
+  select { font: inherit; font-weight: 600; padding: 10px; border: 1px solid #94A3B8; border-radius: 8px; background: #fff; color: inherit; }
+  select.Qualified { background: #DCFCE7; color: #166534; }
+  select.Disqualified { background: #FEE2E2; color: #991B1B; }
+  a { color: #15803D; font-weight: 600; }
+  #count { color: #475569; margin: 12px 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <form id="login" hidden>
+    <h1>Admin login</h1>
+    <label>Username <input id="username" autocomplete="username" autocapitalize="none" required></label>
+    <label>Password <input id="password" type="password" autocomplete="current-password" required></label>
+    <button class="primary">Log in</button>
+    <p id="loginError" class="error" role="alert"></p>
+  </form>
+
+  <section id="dashboard" hidden>
+    <div class="bar">
+      <h1>Leads</h1>
+      <button id="refresh" type="button">Refresh</button>
+      <button id="logout" type="button">Log out</button>
+    </div>
+    <input id="search" type="search" placeholder="Search name, business, phone, plan or remark" aria-label="Search leads">
+    <p id="count" role="status"></p>
+    <p id="loadError" class="error" role="alert"></p>
+    <div class="table">
+      <table>
+        <thead><tr><th>Received (IST)</th><th>Name</th><th>Business</th><th>Phone</th><th>Plan</th><th>Status</th><th>Remark</th><th>Contact</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+  <noscript>Turn on JavaScript to use this page.</noscript>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const when = new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' });
+let leads = [], total = 0, saving = Promise.resolve();
+
+function show(loggedIn) {
+  $('login').hidden = loggedIn;
+  $('dashboard').hidden = !loggedIn;
+  if (!loggedIn) { leads = []; total = 0; $('rows').replaceChildren(); $('username').focus(); }
+}
+
+function field(tag, label, value) {
+  const el = document.createElement(tag);
+  el.setAttribute('aria-label', label);
+  if (tag === 'select') el.append(...['New', 'Qualified', 'Disqualified'].map(s => new Option(s, s)));
+  el.value = value;
+  return el;
+}
+
+// textContent and value only: visitors typed these details, so they must never be treated as HTML
+function makeRow(l) {
+  const tr = document.createElement('tr');
+  [when.format(new Date(l.created_at)), l.name, l.category, l.phone, l.scope].forEach((value, i) => {
+    const td = tr.insertCell();
+    td.textContent = value;
+    if (i === 1 || i === 2) td.className = 'wrap';
+  });
+  const status = field('select', 'Status for ' + l.name, l.status);
+  const remark = field('input', 'Remark for ' + l.name, l.remark);
+  const note = document.createElement('small');
+  remark.maxLength = 500;
+  remark.placeholder = 'Add a remark';
+  note.setAttribute('role', 'status');
+  status.className = l.status;
+  tr.insertCell().append(status);
+  tr.insertCell().append(remark, note);
+  const save = () => {
+    status.className = status.value;
+    note.className = '';
+    note.textContent = 'Saving...';
+    saving = saving.then(() => saveRow(l, status, remark, note));   // one at a time, so the last change wins
+  };
+  status.addEventListener('change', save);
+  remark.addEventListener('change', save);   // fires on Enter or when you click away
+
+  const a = document.createElement('a');
+  a.href = 'https://wa.me/91' + encodeURIComponent(l.phone);
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  a.textContent = 'WhatsApp';
+  a.setAttribute('aria-label', 'WhatsApp ' + l.name);
+  tr.insertCell().append(a);
+  return tr;
+}
+
+async function saveRow(l, status, remark, note) {
+  try {
+    const res = await fetch('/api/admin/lead', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: l.id, status: status.value, remark: remark.value })
+    });
+    if (res.status === 401) {
+      show(false);
+      $('loginError').textContent = 'Your login expired, so the last change was not saved. Log in and try again.';
+      return;
+    }
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const saved = await res.json();
+    l.status = saved.status;
+    l.remark = saved.remark;
+    note.textContent = 'Saved';
+  } catch {
+    note.className = 'error';
+    note.textContent = 'Not saved. Change it again to retry.';
+  }
+}
+
+function filter() {
+  const q = $('search').value.trim().toLowerCase();
+  let found = 0;
+  leads.forEach((l, i) => {
+    const match = [l.name, l.category, l.phone, l.scope, l.remark].join(' ').toLowerCase().includes(q);
+    $('rows').rows[i].hidden = !match;
+    if (match) found++;
+  });
+  $('count').textContent = !total ? 'No leads yet.'
+    : q ? `${found} matching` + (total > leads.length ? ` in the newest ${leads.length} of ${total} leads` : ` of ${total} leads`)
+    : total > leads.length ? `Showing the newest ${leads.length} of ${total} leads` : `${total} ${total === 1 ? 'lead' : 'leads'}`;
+}
+
+async function load() {
+  $('refresh').disabled = true;
+  $('loadError').textContent = '';
+  try {
+    await saving;
+    const res = await fetch('/api/admin/leads');
+    if (res.status === 401) return show(false);
+    show(true);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    ({ leads, total } = await res.json());
+    $('rows').replaceChildren(...leads.map(makeRow));
+    filter();
+  } catch {
+    show(true);
+    $('loadError').textContent = "Couldn't load the leads. Check your connection, the DATABASE_URL secret, and that schema.sql has been run in Neon. Then press Refresh.";
+  } finally { $('refresh').disabled = false; }
+}
+
+$('login').addEventListener('submit', async e => {
+  e.preventDefault();
+  const button = e.target.querySelector('button');
+  button.disabled = true;
+  $('loginError').textContent = '';
+  try {
+    const res = await fetch('/api/admin/login', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: $('username').value.trim(), password: $('password').value })
+    });
+    if (res.ok) { $('password').value = ''; await load(); }
+    else $('loginError').textContent = res.status === 401 ? 'Wrong username or password.'
+      : res.status === 429 ? 'Too many attempts. Wait a minute and try again.'
+      : res.status === 503 ? 'Admin login is not set up yet. Add the admin secrets in Cloudflare.'
+      : 'Something went wrong. Try again.';
+  } catch { $('loginError').textContent = "Couldn't connect. Try again."; }
+  finally { button.disabled = false; }
+});
+$('logout').addEventListener('click', async () => {
+  try {
+    await saving;
+    const res = await fetch('/api/admin/logout', { method: 'POST' });
+    if (!res.ok) throw new Error();
+    show(false);
+  } catch { $('loadError').textContent = "Couldn't log out. Try again."; }
+});
+$('refresh').addEventListener('click', load);
+$('search').addEventListener('input', filter);
+load();
+</script>
+</body>
+</html>
