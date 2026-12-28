@@ -28,6 +28,9 @@
   td.wrap { white-space: normal; min-width: 140px; overflow-wrap: anywhere; }
   th { font-size: 14px; color: #475569; }
   tr:last-child td { border-bottom: 0; }
+  #folders { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  #folders [aria-pressed=true] { background: #0F172A; border-color: #0F172A; color: #fff; }
+  .moves button { padding: 8px 12px; margin-right: 6px; }
   td input { width: 220px; }
   td small { display: block; }
   select { font: inherit; font-weight: 600; padding: 10px; border: 1px solid #94A3B8; border-radius: 8px; background: #fff; color: inherit; }
@@ -53,12 +56,17 @@
       <button id="refresh" type="button">Refresh</button>
       <button id="logout" type="button">Log out</button>
     </div>
+    <div id="folders" role="group" aria-label="Folders">
+      <button type="button" data-folder="Leads" aria-pressed="true">Leads</button>
+      <button type="button" data-folder="Archive" aria-pressed="false">Archive</button>
+      <button type="button" data-folder="Bin" aria-pressed="false">Bin</button>
+    </div>
     <input id="search" type="search" placeholder="Search name, business, phone, plan or remark" aria-label="Search leads">
     <p id="count" role="status"></p>
     <p id="loadError" class="error" role="alert"></p>
     <div class="table">
       <table>
-        <thead><tr><th>Received (IST)</th><th>Name</th><th>Business</th><th>Phone</th><th>Plan</th><th>Status</th><th>Remark</th><th>Contact</th></tr></thead>
+        <thead><tr><th>Received (IST)</th><th>Name</th><th>Business</th><th>Phone</th><th>Plan</th><th>Status</th><th>Remark</th><th>Contact</th><th>Move to</th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
@@ -68,12 +76,13 @@
 <script>
 const $ = id => document.getElementById(id);
 const when = new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' });
-let leads = [], total = 0, saving = Promise.resolve();
+const FOLDERS = ['Leads', 'Archive', 'Bin'];
+let leads = [], counts = {}, folder = 'Leads', loadId = 0, saving = Promise.resolve();
 
 function show(loggedIn) {
   $('login').hidden = loggedIn;
   $('dashboard').hidden = !loggedIn;
-  if (!loggedIn) { leads = []; total = 0; $('rows').replaceChildren(); $('username').focus(); }
+  if (!loggedIn) { leads = []; counts = {}; loadId++; $('rows').replaceChildren(); $('username').focus(); }
 }
 
 function field(tag, label, value) {
@@ -117,7 +126,51 @@ function makeRow(l) {
   a.textContent = 'WhatsApp';
   a.setAttribute('aria-label', 'WhatsApp ' + l.name);
   tr.insertCell().append(a);
+
+  const moves = FOLDERS.filter(f => f !== folder).map(f => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = f === 'Leads' ? 'Restore' : f;
+    b.setAttribute('aria-label', `Move ${l.name} to ${f}`);
+    b.addEventListener('click', () => {
+      moves.forEach(m => { m.disabled = true; });
+      note.className = '';
+      note.textContent = 'Moving...';
+      saving = saving.then(() => moveRow(l, f, tr, note, moves));   // after any remark still being saved
+    });
+    return b;
+  });
+  const cell = tr.insertCell();
+  cell.className = 'moves';
+  cell.append(...moves);
   return tr;
+}
+
+async function moveRow(l, to, tr, note, moves) {
+  try {
+    const res = await fetch('/api/admin/move', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: l.id, folder: to })
+    });
+    if (res.status === 401) {
+      show(false);
+      $('loginError').textContent = 'Your login expired, so the lead was not moved. Log in and try again.';
+      return;
+    }
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const i = leads.indexOf(l);
+    if (i < 0) return;                       // the list was reloaded meanwhile
+    leads.splice(i, 1);
+    tr.remove();
+    counts[folder]--;
+    counts[to]++;
+    filter();
+    $('count').textContent += `. Moved ${l.name} to ${to}.`;
+  } catch {
+    note.className = 'error';
+    note.textContent = 'Not moved. Try again.';
+    moves.forEach(m => { m.disabled = false; });
+  }
 }
 
 async function saveRow(l, status, remark, note) {
@@ -143,6 +196,11 @@ async function saveRow(l, status, remark, note) {
 }
 
 function filter() {
+  const total = counts[folder] || 0;
+  document.querySelectorAll('#folders button').forEach(b => {
+    b.textContent = `${b.dataset.folder} (${counts[b.dataset.folder] ?? 0})`;
+    b.setAttribute('aria-pressed', b.dataset.folder === folder);
+  });
   const q = $('search').value.trim().toLowerCase();
   let found = 0;
   leads.forEach((l, i) => {
@@ -150,24 +208,29 @@ function filter() {
     $('rows').rows[i].hidden = !match;
     if (match) found++;
   });
-  $('count').textContent = !total ? 'No leads yet.'
+  $('count').textContent = !total ? (folder === 'Leads' ? 'No leads here.' : `${folder} is empty.`)
     : q ? `${found} matching` + (total > leads.length ? ` in the newest ${leads.length} of ${total} leads` : ` of ${total} leads`)
     : total > leads.length ? `Showing the newest ${leads.length} of ${total} leads` : `${total} ${total === 1 ? 'lead' : 'leads'}`;
 }
 
 async function load() {
+  const mine = ++loadId;                     // ignore this answer if a newer load has started
   $('refresh').disabled = true;
   $('loadError').textContent = '';
   try {
     await saving;
-    const res = await fetch('/api/admin/leads');
+    const res = await fetch('/api/admin/leads?folder=' + folder);
+    if (mine !== loadId) return;
     if (res.status === 401) return show(false);
     show(true);
     if (!res.ok) throw new Error('HTTP ' + res.status);
-    ({ leads, total } = await res.json());
+    const data = await res.json();
+    if (mine !== loadId) return;
+    ({ leads, counts } = data);
     $('rows').replaceChildren(...leads.map(makeRow));
     filter();
   } catch {
+    if (mine !== loadId) return;
     show(true);
     $('loadError').textContent = "Couldn't load the leads. Check your connection, the DATABASE_URL secret, and that schema.sql has been run in Neon. Then press Refresh.";
   } finally { $('refresh').disabled = false; }
@@ -200,6 +263,14 @@ $('logout').addEventListener('click', async () => {
   } catch { $('loadError').textContent = "Couldn't log out. Try again."; }
 });
 $('refresh').addEventListener('click', load);
+document.querySelectorAll('#folders button').forEach(b => b.addEventListener('click', () => {
+  folder = b.dataset.folder;
+  leads = [];
+  $('rows').replaceChildren();
+  filter();
+  $('count').textContent = 'Loading...';
+  load();
+}));
 $('search').addEventListener('input', filter);
 load();
 </script>

@@ -3,8 +3,9 @@
 import { neon } from '@neondatabase/serverless';
 
 const HOURS = 8;                 // how long a login lasts
-const LIMIT = 500;               // newest leads shown
+const LIMIT = 500;               // newest leads shown per folder
 const STATUSES = ['New', 'Qualified', 'Disqualified'];
+const FOLDERS = ['Leads', 'Archive', 'Bin'];
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const enc = new TextEncoder();
 const reply = (status, body, headers = {}) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store', ...headers } });
@@ -53,14 +54,17 @@ async function login(request, env) {
   return reply(200, { ok: true }, { 'Set-Cookie': cookie(request, `${expires}.${await sign(env, 'session:' + expires)}`, HOURS * 3600) });
 }
 
-async function leads(env) {
+async function leads(request, env) {
+  const folder = new URL(request.url).searchParams.get('folder') || 'Leads';
+  if (!FOLDERS.includes(folder)) return reply(400, { ok: false });
   try {
     const sql = neon(env.DATABASE_URL);
-    const [rows, count] = await Promise.all([
-      sql`SELECT id, created_at, name, category, phone, scope, status, remark FROM leads ORDER BY created_at DESC LIMIT ${LIMIT}`,
-      sql`SELECT count(*)::int AS total FROM leads`
+    const [rows, groups] = await Promise.all([
+      sql`SELECT id, created_at, name, category, phone, scope, status, remark FROM leads WHERE folder = ${folder} ORDER BY created_at DESC LIMIT ${LIMIT}`,
+      sql`SELECT folder, count(*)::int AS n FROM leads GROUP BY folder`
     ]);
-    return reply(200, { ok: true, total: count[0].total, leads: rows });
+    const counts = Object.fromEntries(FOLDERS.map(f => [f, groups.find(g => g.folder === f)?.n ?? 0]));
+    return reply(200, { ok: true, counts, leads: rows });
   } catch (err) {
     console.error('Leads not loaded:', err.message);
     return reply(500, { ok: false });
@@ -87,6 +91,25 @@ async function updateLead(request, env) {
   }
 }
 
+async function moveLead(request, env) {
+  let data;
+  try {
+    const raw = await request.text();
+    if (raw.length > 1000) return reply(413, { ok: false });
+    data = JSON.parse(raw);
+  } catch { return reply(400, { ok: false }); }
+  const { id, folder } = data || {};
+  if (typeof id !== 'string' || !UUID.test(id) || !FOLDERS.includes(folder)) return reply(400, { ok: false });
+  try {
+    const sql = neon(env.DATABASE_URL);
+    const rows = await sql`UPDATE leads SET folder = ${folder} WHERE id = ${id} RETURNING id`;
+    return rows.length ? reply(200, { ok: true }) : reply(404, { ok: false });
+  } catch (err) {
+    console.error('Lead not moved:', err.message);
+    return reply(500, { ok: false });
+  }
+}
+
 export async function admin(request, env) {
   if (!env.ADMIN_USER || !env.ADMIN_PASSWORD || !env.DATABASE_URL) {
     console.error('Set ADMIN_USER, ADMIN_PASSWORD and DATABASE_URL');
@@ -99,7 +122,8 @@ export async function admin(request, env) {
   if (route === 'POST /api/admin/login') return login(request, env);
   if (route === 'POST /api/admin/logout') return reply(200, { ok: true }, { 'Set-Cookie': cookie(request, '', 0) });
   if (!(await loggedIn(request, env))) return reply(401, { ok: false });
-  if (route === 'GET /api/admin/leads') return leads(env);
+  if (route === 'GET /api/admin/leads') return leads(request, env);
   if (route === 'POST /api/admin/lead') return updateLead(request, env);
+  if (route === 'POST /api/admin/move') return moveLead(request, env);
   return reply(404, { ok: false });
 }

@@ -12,3 +12,5 @@ CREATE TABLE IF NOT EXISTS leads (
 ALTER TABLE leads ADD COLUMN IF NOT EXISTS status text NOT NULL DEFAULT 'New'
   CHECK (status IN ('New', 'Qualified', 'Disqualified'));
 ALTER TABLE leads ADD COLUMN IF NOT EXISTS remark text NOT NULL DEFAULT '';
+ALTER TABLE leads ADD COLUMN IF NOT EXISTS folder text NOT NULL DEFAULT 'Leads'
+  CHECK (folder IN ('Leads', 'Archive', 'Bin'));
