@@ -4,13 +4,13 @@ module.exports = {
   content: ['./public/index.html'],
   theme: { extend: {
     colors: {
-      navy: '#0F172A', saffron: '#D97706', ember: '#B45309', mist: '#F8FAFC',
-      wa: '#16A34A', 'wa-dark': '#15803D'
+      navy: '#14143C', saffron: '#FFB22E', ember: '#B83A12', mist: '#EAF5FC',
+      wa: '#22B455', 'wa-dark': '#15803D'
     },
     fontFamily: {
-      display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-      sans: ['Inter', 'system-ui', 'sans-serif'],
-      mr: ['"Noto Sans Devanagari"', 'Inter', 'sans-serif']
+      display: ['"Anek Latin"', '"Anek Devanagari"', 'system-ui', 'sans-serif'],
+      sans: ['Mukta', 'system-ui', 'sans-serif'],
+      mr: ['"Anek Devanagari"', 'Mukta', 'sans-serif']
     }
   } }
 };

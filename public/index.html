@@ -7,7 +7,7 @@
 <meta name="description" content="Aarambh Digital, Pune, takes small and mid-sized businesses online: custom website, .in domain, SSL and Google Search setup, with enquiries straight to WhatsApp.">
 <meta name="author" content="Rishikesh Kailas Bansode">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#0F172A">
+<meta name="theme-color" content="#14143C">
 <!-- PLACEHOLDER: change to your real domain here, in og:url and in the JSON-LD below -->
 <link rel="canonical" href="https://aarambhdigital.in/">
 
@@ -46,110 +46,11 @@ and change twitter:card to summary_large_image -->
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wdth,wght@75..125,100..800&amp;family=Anek+Latin:wdth,wght@75..125,100..800&amp;family=Mukta:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 
 <script>document.documentElement.classList.add('js')</script>
-<style>
-  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-  body { overflow-x: hidden; }
-  h1, h2, h3 { text-wrap: balance; }
-  :focus-visible { outline: 3px solid #D97706; outline-offset: 3px; }
-  .icon { width: 1.25em; height: 1.25em; flex: none; }
-  .line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
-  /* Buttons. Navy text on WhatsApp green reads at 5:1+; white on that green would not. */
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 48px; padding: .75rem 1.35rem; border-radius: 12px; font-weight: 600; line-height: 1.2; text-align: center; transition: background-color .2s, color .2s, border-color .2s, transform .15s; }
-  .btn.w-full { padding-inline: .75rem; }
-  .btn:active { transform: scale(.98); }
-  .btn-wa { background: #16A34A; color: #0F172A; }
-  .btn-wa:hover { background: #15803D; color: #fff; }
-  .btn-navy { background: #0F172A; color: #fff; }
-  .btn-navy:hover { background: #1E293B; }
-  .btn-navy[aria-disabled="true"] { background: #E2E8F0; color: #475569; cursor: not-allowed; }
-  .btn-line { border: 1.5px solid #64748B; color: #F8FAFC; }
-  .btn-line:hover { border-color: #F8FAFC; background: rgba(248,250,252,.08); }
-
-  .lift { transition: transform .25s, box-shadow .25s; }
-  .lift:hover { transform: translateY(-5px); box-shadow: 0 18px 36px -16px rgba(15,23,42,.28); }
-
-  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s, transform .6s cubic-bezier(.2,.7,.2,1); }
-  .js .reveal.seen { opacity: 1; transform: none; }
-
-  .pulse { position: relative; width: 9px; height: 9px; border-radius: 50%; background: #22C55E; flex: none; }
-  .pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #22C55E; animation: pulse 2s ease-out infinite; }
-  @keyframes pulse { to { transform: scale(2.9); opacity: 0; } }
-
-  /* Hero */
-  .hero { background: radial-gradient(56rem 34rem at 78% 62%, rgba(217,119,6,.2), transparent 70%), #0F172A; }
-  .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(148,163,184,.075) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,.075) 1px, transparent 1px); background-size: 48px 48px; -webkit-mask-image: linear-gradient(#000, transparent 85%); mask-image: linear-gradient(#000, transparent 85%); }
-
-  /* Launch card: the logo at full scale. The sun rises over the browser bar on "After". */
-  .stage { position: relative; padding-top: 104px; }
-  .sun { position: absolute; left: 50%; top: 14px; width: 210px; height: 210px; margin-left: -105px; border-radius: 50%; background: linear-gradient(#F59E0B, #D97706 55%); box-shadow: 0 0 90px 12px rgba(217,119,6,.45); transition: transform 1.1s cubic-bezier(.2,.8,.2,1), opacity .8s; }
-  .stage[data-state="before"] .sun { transform: translateY(105px); opacity: .25; }
-  .browser { position: relative; height: 372px; border-radius: 16px; overflow: hidden; background: #fff; color: #475569; box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); }
-  .phone { position: absolute; right: -6px; bottom: -26px; width: 150px; height: 292px; border-radius: 24px; border: 6px solid #020617; background: #fff; overflow: hidden; box-shadow: 0 20px 40px -10px rgba(2,6,23,.6); }
-  .layer { position: absolute; inset: 0; transition: opacity .45s, visibility .45s; }
-  .stage[data-state="before"] .l-after, .stage[data-state="after"] .l-before { opacity: 0; visibility: hidden; }
-  .bar { display: flex; align-items: center; gap: 6px; height: 42px; padding: 0 14px; background: #E2E8F0; }
-  .dot { width: 9px; height: 9px; border-radius: 50%; background: #94A3B8; flex: none; }
-  .url { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; margin-left: 8px; height: 26px; padding: 0 10px; border-radius: 8px; background: #fff; color: #334155; font-size: 12px; font-weight: 500; white-space: nowrap; overflow: hidden; }
-  .hero-copy { width: calc(100% - 152px); padding: 18px; }
-  @media (max-width: 420px) { .phone { width: 128px; height: 270px; } .hero-copy { width: calc(100% - 122px); padding: 14px; } }
-  @media (max-width: 359px) { .snip-desc { display: none; } }
-  .seg button { min-height: 44px; padding: 0 1.25rem; border-radius: 10px; font-weight: 600; color: #CBD5E1; transition: background-color .2s, color .2s; }
-  .seg button[aria-pressed="true"] { background: #F8FAFC; color: #0F172A; }
-  .photo { border-radius: 6px; background: linear-gradient(135deg, #94A3B8, #CBD5E1 60%, #64748B); filter: blur(.6px); }
-
-  /* Case study frames */
-  .shot-desktop { border-radius: 14px; overflow: hidden; background: #fff; border: 1px solid #334155; }
-  .shot-phone { position: absolute; right: 0; bottom: 0; width: 31%; min-width: 118px; max-width: 170px; aspect-ratio: 9/18.5; border-radius: 22px; border: 6px solid #020617; overflow: hidden; background: #1C1917; box-shadow: 0 20px 40px -12px rgba(2,6,23,.7); }
-  .sign { display: grid; place-items: center; text-align: center; border-radius: 6px; font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; line-height: 1.1; }
-
-  /* Demo previews */
-  .demo { transition: opacity .18s, transform .18s; }
-  .demo.swap { opacity: 0; transform: translateY(8px); }
-  .site { background: var(--bg); color: var(--ink); }
-  .site .acc { color: var(--acc); }
-  .site .chip { border: 1px solid var(--acc); border-radius: 8px; padding: .4rem .7rem; font-size: 13px; font-weight: 500; }
-  .tab[aria-selected="true"] { background: #0F172A; color: #fff; border-color: #0F172A; }
-
-  /* Timeline */
-  .step { position: relative; }
-  .step:not(:last-child)::before { content: ""; position: absolute; left: 23px; top: 48px; bottom: 0; width: 2px; background: #F0C48A; }
-  @media (min-width: 1024px) {
-    .step:not(:last-child)::before { left: 48px; right: 0; top: 23px; bottom: auto; width: auto; height: 2px; }
-  }
-
-  /* FAQ */
-  .faq-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .3s, visibility .3s; }
-  .faq-panel > div { overflow: hidden; }
-  .faq-panel.open { grid-template-rows: 1fr; visibility: visible; }
-  html:not(.js) .faq-panel { grid-template-rows: 1fr; visibility: visible; }
-  .faq-btn .chev { transition: transform .3s; }
-  .faq-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
-
-  /* Form */
-  .field { width: 100%; min-height: 50px; padding: .7rem .9rem; border-radius: 10px; border: 1.5px solid #94A3B8; background: #fff; color: #0F172A; font-size: 16px; }
-  .field::placeholder { color: #64748B; }
-  .field[aria-invalid="true"] { border-color: #B91C1C; background: #FEF2F2; }
-
-  /* Drawer */
-  #drawer { transform: translateX(100%); visibility: hidden; transition: transform .3s, visibility .3s; }
-  #drawer.open { transform: none; visibility: visible; }
-
-  /* Floating button */
-  .float .tip { opacity: 0; transform: translateX(6px); transition: opacity .2s, transform .2s; pointer-events: none; }
-  .float:hover .tip, .float:focus-visible .tip { opacity: 1; transform: none; }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-    .js .reveal { opacity: 1; transform: none; }
-    .lift:hover { transform: none; }
-  }
-</style>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="site.css">
 </head>
 <body class="bg-white font-sans text-slate-600 antialiased">
 
@@ -168,13 +69,17 @@ and change twitter:card to summary_large_image -->
   <symbol id="chat" viewBox="0 0 24 24"><g class="line"><path d="M21 12a8 8 0 0 1-8 8H4l2-3.2A8 8 0 1 1 21 12z"/><path d="M9 12h.01M13 12h.01M17 12h.01"/></g></symbol>
   <symbol id="check" viewBox="0 0 24 24"><path class="line" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
   <symbol id="chev" viewBox="0 0 24 24"><path class="line" d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><g class="line"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></g></symbol>
+  <symbol id="cam" viewBox="0 0 24 24"><g class="line"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></g></symbol>
+  <symbol id="key" viewBox="0 0 24 24"><g class="line"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3"/></g></symbol>
   <symbol id="ext" viewBox="0 0 24 24"><path class="line" d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
 </svg>
 
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-semibold focus:text-navy">Skip to content</a>
 
 <!-- ============ HEADER ============ -->
-<header class="sticky top-0 z-50 border-b border-white/10 bg-navy/95 text-white backdrop-blur-lg">
+<div id="progress" aria-hidden="true"></div>
+<header id="head" class="solid sticky top-0 z-50 text-white">
   <div class="mx-auto flex h-[72px] max-w-6xl items-center justify-between gap-4 px-5">
     <a href="#top" class="flex items-center gap-3 rounded-lg">
       <svg class="h-10 w-10" aria-hidden="true"><use href="#mark"/></svg>
@@ -209,143 +114,132 @@ and change twitter:card to summary_large_image -->
 
 <main id="main">
 
-<!-- ============ HERO ============ -->
-<section id="top" class="hero relative overflow-hidden text-slate-300">
-  <div class="hero-grid" aria-hidden="true"></div>
-  <div class="relative mx-auto grid max-w-6xl gap-12 px-5 pb-24 pt-12 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-14 lg:pb-28 lg:pt-14">
-    <div>
-      <p class="inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-[13px] font-medium leading-snug text-slate-200 sm:text-sm"><span class="pulse"></span>Small &amp; Mid-Scale Digital Launch Studio • Pune &amp; Maharashtra</p>
-      <h1 class="mt-6 font-display text-[2.15rem] font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[3.2rem]">Take Your Business Live—Custom Website, Domain &amp; Google Search Setup.</h1>
-      <p class="mt-6 max-w-xl text-lg leading-relaxed">We design and deploy your website, connect your own <strong class="font-semibold text-white">.in domain</strong> with SSL, and set up Google Search Console, so nearby customers can find you and message you straight on WhatsApp.</p>
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-        <a href="#contact" data-wa="Hi Aarambh Digital, I want to take my business website live." class="btn btn-wa !min-h-[54px] text-[17px]"><svg class="icon" aria-hidden="true"><use href="#wa"/></svg>Chat on WhatsApp</a>
-        <a href="#work" class="btn btn-line !min-h-[54px] text-[17px]">See Live Work</a>
-      </div>
-      <p class="mt-6 flex items-center gap-3 text-[15px]"><span class="pulse"></span>Booking New Business Launches</p>
-    </div>
-
-    <!-- Before / After launch card -->
-    <div>
-      <div id="stage" class="stage" data-state="after">
-        <div class="sun" aria-hidden="true"></div>
-        <div class="relative">
-          <div class="browser">
-            <div class="layer l-before bg-white">
-              <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url"><svg class="h-3 w-3 shrink-0" aria-hidden="true"><use href="#search"/></svg>your shop name pune</span></div>
-              <div class="hero-copy">
-                <p class="font-display text-lg font-bold leading-tight text-navy">No website found for your shop</p>
-                <p class="mt-2 text-[13px] leading-snug">Customers searching nearby see other businesses first.</p>
-                <ul class="mt-5 space-y-3 text-[13px] font-medium text-slate-600">
-                  <li class="border-l-2 border-slate-300 pl-3">No website to share</li>
-                  <li class="border-l-2 border-slate-300 pl-3">Hard to find on Google</li>
-                  <li class="border-l-2 border-slate-300 pl-3">Photos scattered across chats</li>
-                </ul>
-              </div>
-            </div>
-            <div class="layer l-after bg-white">
-              <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url"><svg class="h-3 w-3 shrink-0 text-ember" role="img" aria-label="Secure SSL connection"><use href="#lock"/></svg>yourbusiness.in</span></div>
-              <div class="hero-copy">
-                <p class="text-[12px] font-medium text-slate-500">Google Search listing</p>
-                <div class="mt-2 rounded-xl border border-slate-200 p-3">
-                  <p class="text-[12px] text-slate-600">yourbusiness.in</p>
-                  <p class="mt-1 text-[15px] font-medium leading-snug text-[#1A0DAB]">Your Business | Pune</p>
-                  <p class="snip-desc mt-1 text-[12px] leading-snug">Services, photos, timings and directions. Message us on WhatsApp.</p>
-                </div>
-                <ul class="mt-4 space-y-2.5 text-[13px] font-medium text-navy">
-                  <li class="flex gap-2"><svg class="icon text-ember" aria-hidden="true"><use href="#check"/></svg>Your own .in domain</li>
-                  <li class="flex gap-2"><svg class="icon text-ember" aria-hidden="true"><use href="#check"/></svg>SSL padlock</li>
-                  <li class="flex gap-2"><svg class="icon text-ember" aria-hidden="true"><use href="#check"/></svg>Set up for Google Search</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-          <div class="phone">
-            <div class="layer l-before flex flex-col gap-2 bg-slate-100 p-2.5 pt-4 text-[11px] leading-snug text-slate-700">
-              <p class="self-start rounded-lg bg-white p-2">Do you have a website?</p>
-              <p class="self-end rounded-lg bg-slate-300 p-2 text-navy">No, sending photos</p>
-              <div class="flex rotate-2 gap-1.5 self-end" aria-hidden="true"><span class="photo h-12 w-14"></span><span class="photo h-12 w-9"></span></div>
-              <div class="flex -rotate-3 gap-1.5 self-end" aria-hidden="true"><span class="photo h-11 w-9"></span><span class="photo h-11 w-14"></span></div>
-              <p class="self-start rounded-lg bg-white p-2">Which one is the latest?</p>
-            </div>
-            <div class="layer l-after flex flex-col bg-white">
-              <div class="bg-navy px-3 pb-4 pt-5 text-white">
-                <p class="font-display text-[15px] font-bold leading-tight">Your Business</p>
-                <p class="mt-1 text-[11px] text-slate-300">Open today in Pune</p>
-              </div>
-              <div class="grid grid-cols-2 gap-1.5 p-2.5" aria-hidden="true"><span class="h-12 rounded-md bg-amber-200"></span><span class="h-12 rounded-md bg-slate-300"></span><span class="h-12 rounded-md bg-slate-200"></span><span class="h-12 rounded-md bg-amber-100"></span></div>
-              <a href="#contact" data-wa="Hi Aarambh Digital, I want to take my business website live." class="btn btn-wa mx-2.5 mt-auto mb-3 !min-h-[44px] !gap-1.5 !rounded-lg !px-2 !py-1 text-[12px]"><svg class="icon" aria-hidden="true"><use href="#wa"/></svg>Message us</a>
-            </div>
-          </div>
+<!-- ============ HERO: scroll and the shutter goes up (site.css, motion.js) ============ -->
+<section id="top" class="dawn">
+  <div class="dawn-pin">
+    <div class="sky sky-night" aria-hidden="true"></div>
+    <div class="sky sky-dawn" aria-hidden="true"></div>
+    <div class="stars" aria-hidden="true"></div>
+    <div class="sunball" aria-hidden="true"></div>
+    <svg class="birds" viewBox="0 0 130 50" aria-hidden="true"><path class="line" d="M4 20q8-9 14 0 7-9 14 0M50 34q8-9 14 0 7-9 14 0M88 12q8-9 14 0 7-9 14 0"/></svg>
+    <svg class="skyline" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path class="hill" d="M0 320V170l130-62 90 44 150-96 120 70 70-18 150 74 140-86 110 40 160-90 130 78 190-54v250z"/>
+      <path class="town" d="M-20 320V150h80V320zM60 320V205h80V320zM154 320V205h80V320zM234 320V150h96V320zM330 320V180h96V320zM426 320V150h66V320zM506 320V205h96V320zM870 320V205h54V320zM930 320V150h96V320zM1026 320V180h96V320zM1128 320V120h54V320zM1182 320V150h66V320zM1248 320V150h96V320zM1358 320V230h54V320zM1412 320V150h54V320z"/>
+      <path class="town" d="M556 320V204h24v-14h14v14h20v-14h14v14h16v-34h92v34h16v-14h14v14h20v-14h14v14h24v116h-94v-46a40 40 0 0 0-80 0v46z"/>
+      <path class="lit" d="M-10 190h8v11h-8zM-10 242h8v11h-8zM8 190h8v11h-8zM8 216h8v11h-8zM8 268h8v11h-8zM26 190h8v11h-8zM44 190h8v11h-8zM44 242h8v11h-8zM44 268h8v11h-8zM70 219h8v11h-8zM70 245h8v11h-8zM70 271h8v11h-8zM88 245h8v11h-8zM124 219h8v11h-8zM124 245h8v11h-8zM124 271h8v11h-8zM164 271h8v11h-8zM182 271h8v11h-8zM218 245h8v11h-8zM244 190h8v11h-8zM244 242h8v11h-8zM262 242h8v11h-8zM298 216h8v11h-8zM316 216h8v11h-8zM340 194h8v11h-8zM340 220h8v11h-8zM340 246h8v11h-8zM358 194h8v11h-8zM358 220h8v11h-8zM376 194h8v11h-8zM394 246h8v11h-8zM412 194h8v11h-8zM412 272h8v11h-8zM436 190h8v11h-8zM436 242h8v11h-8zM436 268h8v11h-8zM454 164h8v11h-8zM454 242h8v11h-8zM454 268h8v11h-8zM534 219h8v11h-8zM552 219h8v11h-8zM552 271h8v11h-8zM588 245h8v11h-8zM588 271h8v11h-8zM898 219h8v11h-8zM898 245h8v11h-8zM898 271h8v11h-8zM940 190h8v11h-8zM958 216h8v11h-8zM958 268h8v11h-8zM976 242h8v11h-8zM976 268h8v11h-8zM1012 190h8v11h-8zM1012 216h8v11h-8zM1054 194h8v11h-8zM1054 246h8v11h-8zM1072 220h8v11h-8zM1072 272h8v11h-8zM1090 194h8v11h-8zM1090 246h8v11h-8zM1108 246h8v11h-8zM1138 238h8v11h-8zM1156 134h8v11h-8zM1192 164h8v11h-8zM1210 242h8v11h-8zM1228 164h8v11h-8zM1228 242h8v11h-8zM1258 190h8v11h-8zM1258 216h8v11h-8zM1258 242h8v11h-8zM1258 268h8v11h-8zM1276 190h8v11h-8zM1276 242h8v11h-8zM1294 164h8v11h-8zM1312 268h8v11h-8zM1330 190h8v11h-8zM1330 216h8v11h-8zM1330 268h8v11h-8zM1368 244h8v11h-8zM1422 164h8v11h-8zM1422 190h8v11h-8zM1422 216h8v11h-8zM1422 268h8v11h-8zM1440 190h8v11h-8zM1440 216h8v11h-8z"/>
+    </svg>
+    <div class="road" aria-hidden="true"></div>
+    <div class="wrap dawn-in">
+      <div class="copy">
+        <h1 class="font-display">Your business, live on Google in 7 days.</h1>
+        <p class="lead">Website, .in domain and Google Search setup for shops and businesses in Pune and across Maharashtra.</p>
+        <form class="namer">
+          <label for="shopName">Type your shop's name and watch the board</label>
+          <input id="shopName" type="text" maxlength="28" autocomplete="organization" enterkeyhint="done" placeholder="Kesari Salon">
+        </form>
+        <div class="ctas">
+          <a href="#contact" data-wa="Hi Aarambh Digital, I want to take my business website live." data-wa-shop class="btn btn-wa"><svg class="icon" aria-hidden="true"><use href="#wa"/></svg>Chat on WhatsApp</a>
+          <a href="#work" class="btn btn-line">See live work</a>
         </div>
       </div>
-      <div class="seg mt-6 inline-flex rounded-xl border border-white/15 bg-navy p-1" role="group" aria-label="Compare before and after launch">
-        <button type="button" data-set="before" aria-pressed="false">Before</button>
-        <button type="button" data-set="after" aria-pressed="true">After</button>
+      <div class="shop" aria-hidden="true">
+        <div class="board"><b id="signText">Your Shop</b></div>
+        <div class="front">
+          <svg class="toran" viewBox="0 0 400 46" preserveAspectRatio="none"><circle cx="0" cy="7" r="7.500" fill="#EE6A1F"/><circle cx="18" cy="7" r="7.500" fill="#FFB22E"/><circle cx="18" cy="18" r="7.500" fill="#EE6A1F"/><circle cx="36" cy="7" r="7.500" fill="#EE6A1F"/><circle cx="36" cy="18" r="7.500" fill="#FFB22E"/><circle cx="36" cy="29" r="7.500" fill="#EE6A1F"/><circle cx="55" cy="7" r="7.500" fill="#FFB22E"/><circle cx="55" cy="18" r="7.500" fill="#EE6A1F"/><circle cx="55" cy="29" r="7.500" fill="#FFB22E"/><circle cx="73" cy="7" r="7.500" fill="#EE6A1F"/><circle cx="73" cy="18" r="7.500" fill="#FFB22E"/><circle cx="73" cy="29" r="7.500" fill="#EE6A1F"/><circle cx="91" cy="7" r="7.500" fill="#FFB22E"/><circle cx="91" cy="18" r="7.500" fill="#EE6A1F"/><circle cx="109" cy="7" r="7.500" fill="#EE6A1F"/><circle cx="127" cy="7" r="7.500" fill="#FFB22E"/><circle cx="127" cy="18" r="7.500" fill="#EE6A1F"/><circle cx="145" cy="7" r="7.500" fill="#EE6A1F"/><circle cx="145" cy="18" r="7.500" fill="#FFB22E"/><circle cx="145" cy="29" r="7.500" fill="#EE6A1F"/><circle cx="164" cy="7" r="7.500" fill="#FFB22E"/><circle cx="164" cy="18" r="7.500" fill="#EE6A1F"/><circle cx="164" cy="29" r="7.500" fill="#FFB22E"/><circle cx="182" cy="7" r="7.500" fill="#EE6A1F"/><circle cx="182" cy="18" r="7.500" fill="#FFB22E"/><circle cx="182" cy="29" r="7.500" fill="#EE6A1F"/><circle cx="200" cy="7" r="7.500" fill="#FFB22E"/><circle cx="200" cy="18" r="7.500" fill="#EE6A1F"/><circle cx="218" cy="7" r="7.500" fill="#EE6A1F"/><circle cx="236" cy="7" r="7.500" fill="#FFB22E"/><circle cx="236" cy="18" r="7.500" fill="#EE6A1F"/><circle cx="255" cy="7" r="7.500" fill="#EE6A1F"/><circle cx="255" cy="18" r="7.500" fill="#FFB22E"/><circle cx="255" cy="29" r="7.500" fill="#EE6A1F"/><circle cx="273" cy="7" r="7.500" fill="#FFB22E"/><circle cx="273" cy="18" r="7.500" fill="#EE6A1F"/><circle cx="273" cy="29" r="7.500" fill="#FFB22E"/><circle cx="291" cy="7" r="7.500" fill="#EE6A1F"/><circle cx="291" cy="18" r="7.500" fill="#FFB22E"/><circle cx="291" cy="29" r="7.500" fill="#EE6A1F"/><circle cx="309" cy="7" r="7.500" fill="#FFB22E"/><circle cx="309" cy="18" r="7.500" fill="#EE6A1F"/><circle cx="327" cy="7" r="7.500" fill="#EE6A1F"/><circle cx="345" cy="7" r="7.500" fill="#FFB22E"/><circle cx="345" cy="18" r="7.500" fill="#EE6A1F"/><circle cx="364" cy="7" r="7.500" fill="#EE6A1F"/><circle cx="364" cy="18" r="7.500" fill="#FFB22E"/><circle cx="364" cy="29" r="7.500" fill="#EE6A1F"/><circle cx="382" cy="7" r="7.500" fill="#FFB22E"/><circle cx="382" cy="18" r="7.500" fill="#EE6A1F"/><circle cx="382" cy="29" r="7.500" fill="#FFB22E"/><circle cx="400" cy="7" r="7.500" fill="#EE6A1F"/><circle cx="400" cy="18" r="7.500" fill="#FFB22E"/><circle cx="400" cy="29" r="7.500" fill="#EE6A1F"/></svg>
+          <div class="inside">
+            <span class="url"><svg class="h-3 w-3 shrink-0" aria-hidden="true"><use href="#lock"/></svg><span id="siteUrl">yourshop.in</span></span>
+            <h2>Welcome to <span id="siteName">Your shop</span></h2>
+            <p>Open today in Pune</p>
+            <div class="tiles"><span><svg class="icon" aria-hidden="true"><use href="#cam"/></svg>Photos</span><span><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Services</span><span><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Directions</span></div>
+            <div class="msg"><svg class="icon" aria-hidden="true"><use href="#wa"/></svg>Message us</div>
+          </div>
+          <div class="shutter"><span>Not online yet</span></div>
+        </div>
+        <div class="ping"><svg class="icon" aria-hidden="true"><use href="#wa"/></svg><span>Hi, I found you on Google. Are you open today?</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ TRUST STRIP ============ -->
-<section aria-label="Included in our launches" class="border-b border-slate-200 bg-white">
-  <ul class="mx-auto grid max-w-6xl grid-cols-2 gap-x-4 gap-y-6 px-5 py-8 font-semibold text-navy lg:grid-cols-4">
-    <li class="flex items-center gap-3"><svg class="h-6 w-6 shrink-0 text-ember" aria-hidden="true"><use href="#phone"/></svg>Mobile-First Speed</li>
-    <li class="flex items-center gap-3"><svg class="h-6 w-6 shrink-0 text-ember" aria-hidden="true"><use href="#lock"/></svg>Custom .in Domain &amp; SSL</li>
-    <li class="flex items-center gap-3"><svg class="h-6 w-6 shrink-0 text-ember" aria-hidden="true"><use href="#search"/></svg>Google Search Indexing</li>
-    <li class="flex items-center gap-3"><svg class="h-6 w-6 shrink-0 text-ember" aria-hidden="true"><use href="#chat"/></svg>Direct WhatsApp Inquiries</li>
+<section aria-label="Included in our launches" class="ticker">
+  <ul>
+    <li><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>Mobile-First Speed</li>
+    <li><svg class="icon" aria-hidden="true"><use href="#lock"/></svg>Custom .in Domain &amp; SSL</li>
+    <li><svg class="icon" aria-hidden="true"><use href="#search"/></svg>Google Search Indexing</li>
+    <li><svg class="icon" aria-hidden="true"><use href="#chat"/></svg>Direct WhatsApp Inquiries</li>
   </ul>
 </section>
 
-<!-- ============ CASE STUDY ============ -->
-<section id="work" class="bg-mist py-20 lg:py-28">
-  <div class="mx-auto max-w-6xl px-5">
-    <h2 class="reveal max-w-2xl font-display text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">A Kharadi sign maker, now with a sign on Google</h2>
-    <article class="reveal mt-10 overflow-hidden rounded-3xl border border-slate-200 bg-white lg:grid lg:grid-cols-[1.15fr_1fr]">
-      <div class="bg-navy p-5 pb-8 sm:p-10">
-        <div class="relative pb-12 pr-6 sm:pr-10">
-          <!-- DESKTOP FRAME. To use a real screenshot, replace the .swap-desktop div with:
-               <img src="akash-desktop.webp" width="1280" height="960" alt="Akash Creation website on desktop" class="block w-full"> -->
-          <div class="shot-desktop">
-            <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">Akash Creation: desktop preview</span></div>
-            <div class="swap-desktop bg-[#1C1917] p-5 text-white sm:p-7" aria-hidden="true">
-              <p class="text-[12px] font-semibold text-[#FACC15]">AKASH CREATION</p>
-              <p class="mt-3 max-w-[16ch] font-display text-xl font-extrabold leading-tight sm:text-3xl">Boards that get your shop noticed.</p>
-              <div class="mt-5 grid grid-cols-3 gap-2 sm:gap-3">
-                <span class="sign h-24 bg-[#FACC15] text-xs text-[#1C1917] sm:h-32 sm:text-base">SHOP<br>BOARDS</span>
-                <span class="sign h-24 border-2 border-[#FB7185] text-xs text-[#FDA4AF] sm:h-32 sm:text-base" style="text-shadow:0 0 14px #FB7185">LED<br>SIGNS</span>
-                <span class="sign h-24 bg-[#F5F5F4] text-xs text-[#B91C1C] sm:h-32 sm:text-base">FLEX<br>PRINT</span>
-              </div>
-              <div class="mt-3 h-10 rounded-md bg-[#292524]"></div>
-            </div>
-          </div>
-          <!-- MOBILE FRAME. To use a real screenshot, replace the .swap-mobile div with:
-               <img src="akash-mobile.webp" width="390" height="800" alt="Akash Creation website on a phone" class="block h-full w-full object-cover object-top"> -->
-          <div class="shot-phone">
-            <div class="swap-mobile flex h-full flex-col gap-2 p-3 pt-5 text-white" aria-hidden="true">
-              <p class="text-[11px] font-semibold text-[#FACC15]">AKASH CREATION</p>
-              <p class="font-display text-sm font-extrabold leading-tight">Boards that get noticed.</p>
-              <span class="sign flex-1 bg-[#FACC15] text-[11px] text-[#1C1917]">BOARDS</span>
-              <span class="sign flex-1 border-2 border-[#FB7185] text-[11px] text-[#FDA4AF]">LED SIGNS</span>
-              <span class="sign flex-1 bg-[#F5F5F4] text-[11px] text-[#B91C1C]">FLEX PRINT</span>
-            </div>
+<section class="say py-24 lg:py-40">
+  <div class="wrap"><p>Someone nearby is searching for what you sell. They will message the shop they can find. <em>Let's make sure it's yours.</em></p></div>
+</section>
+
+<!-- ============ BEFORE / AFTER ============ -->
+<section class="bg-white pb-20 lg:pb-32">
+  <div class="wrap grid gap-10 lg:grid-cols-[1fr_1.35fr] lg:items-center lg:gap-16">
+    <div class="reveal">
+      <h2 class="font-display text-4xl font-extrabold tracking-tight text-navy sm:text-5xl">Drag to switch your shop on</h2>
+      <p class="mt-5 text-lg leading-relaxed">On one side, photos lost in old chats. On the other, one link with your services, photos and timings that you can send to anyone.</p>
+    </div>
+    <div id="compare" class="compare">
+      <div class="scene old"><div class="set">
+        <div class="browser">
+          <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url"><svg class="h-3 w-3 shrink-0" aria-hidden="true"><use href="#search"/></svg>your shop name pune</span></div>
+          <div class="hero-copy">
+            <p class="font-display text-lg font-bold leading-tight text-navy">No website found for your shop</p>
+            <ul class="mt-5 space-y-3 text-sm font-medium text-slate-600"><li>No website to share</li><li>Hard to find on Google</li><li>Photos scattered across chats</li></ul>
           </div>
         </div>
-        <p class="mt-5 text-sm text-slate-300">Preview frames: an illustration of the site, not a screenshot.</p>
+        <div class="phone"><div class="flex h-full flex-col gap-2 bg-slate-100 p-2.5 pt-4 text-xs leading-snug text-slate-700">
+          <p class="self-start rounded-lg bg-white p-2">Do you have a website?</p>
+          <p class="self-end rounded-lg bg-slate-300 p-2 text-navy">No, sending photos</p>
+          <div class="flex rotate-2 gap-1.5 self-end" aria-hidden="true"><span class="photo h-12 w-14"></span><span class="photo h-12 w-9"></span></div>
+          <p class="self-start rounded-lg bg-white p-2">Which one is the latest?</p>
+        </div></div>
+      </div><span class="tag" style="left:16px">Before</span></div>
+      <div class="scene new"><div class="set">
+        <div class="browser">
+          <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url"><svg class="h-3 w-3 shrink-0 text-ember" aria-hidden="true"><use href="#lock"/></svg>yourbusiness.in</span></div>
+          <div class="hero-copy">
+            <div class="rounded-xl border border-slate-200 p-3">
+              <p class="text-xs text-slate-600">yourbusiness.in</p>
+              <p class="mt-1 text-base font-medium leading-snug text-[#1A0DAB]">Your Business | Pune</p>
+              <p class="snip-desc mt-1 text-xs leading-snug">Services, photos, timings and directions.</p>
+            </div>
+            <ul class="mt-4 space-y-2.5 text-sm font-medium text-navy"><li class="flex gap-2"><svg class="icon text-ember" aria-hidden="true"><use href="#check"/></svg>Your own .in domain</li><li class="flex gap-2"><svg class="icon text-ember" aria-hidden="true"><use href="#check"/></svg>SSL padlock</li><li class="flex gap-2"><svg class="icon text-ember" aria-hidden="true"><use href="#check"/></svg>Set up for Google Search</li></ul>
+          </div>
+        </div>
+        <div class="phone">
+          <div class="bg-navy px-3 pb-4 pt-5 text-white"><p class="font-display text-base font-bold leading-tight">Your Business</p><p class="mt-1 text-xs text-slate-300">Open today in Pune</p></div>
+          <div class="grid grid-cols-2 gap-1.5 p-2.5" aria-hidden="true"><span class="h-12 rounded-md bg-amber-200"></span><span class="h-12 rounded-md bg-slate-300"></span><span class="h-12 rounded-md bg-slate-200"></span><span class="h-12 rounded-md bg-amber-100"></span></div>
+          <span class="mx-2.5 mb-3 mt-auto flex items-center justify-center gap-1.5 rounded-lg bg-wa py-2.5 text-xs font-semibold text-navy"><svg class="icon" aria-hidden="true"><use href="#wa"/></svg>Message us</span>
+        </div>
+      </div><span class="tag" style="right:16px">After</span></div>
+      <div class="handle" aria-hidden="true"></div>
+      <input id="wipe" type="range" min="0" max="100" value="50" aria-label="Compare before and after launch">
+    </div>
+  </div>
+</section>
+
+<!-- ============ CASE STUDY ============ -->
+<section id="work" class="work py-20 lg:py-32">
+  <div class="wrap">
+    <h2 class="reveal max-w-3xl font-display text-4xl font-extrabold tracking-tight text-white sm:text-6xl">A Kharadi sign maker, now with a <span class="neon">sign on Google</span></h2>
+    <div class="mt-12 grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:items-center lg:gap-16">
+      <div class="reveal shots">
+        <div class="shot-desktop">
+          <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">akashcreation.com</span></div>
+          <img src="akash-desktop.webp" width="1280" height="860" loading="lazy" alt="Akash Creation website on a computer, with the headline Signs that light up your business">
+        </div>
+        <div class="shot-phone"><img src="akash-mobile.webp" width="780" height="1600" loading="lazy" alt="The same website on a phone"></div>
       </div>
-      <div class="p-6 sm:p-10">
-        <h3 class="font-display text-2xl font-extrabold text-navy">Akash Creation</h3>
-        <p class="mt-1">Signage, printing and custom board designer in Kharadi, Pune</p>
-        <p class="mt-7 font-semibold text-navy">What we shipped</p>
-        <ul class="mt-3 divide-y divide-slate-200 border-y border-slate-200">
-          <li class="flex gap-3 py-3"><svg class="icon mt-0.5 text-ember" aria-hidden="true"><use href="#check"/></svg>Custom UI Design</li>
-          <li class="flex gap-3 py-3"><svg class="icon mt-0.5 text-ember" aria-hidden="true"><use href="#check"/></svg>Fast Production Deployment</li>
-          <li class="flex gap-3 py-3"><svg class="icon mt-0.5 text-ember" aria-hidden="true"><use href="#check"/></svg>Custom Domain DNS &amp; SSL</li>
-          <li class="flex gap-3 py-3"><svg class="icon mt-0.5 text-ember" aria-hidden="true"><use href="#check"/></svg>Google Search Console Indexing</li>
-          <li class="flex gap-3 py-3"><svg class="icon mt-0.5 text-ember" aria-hidden="true"><use href="#check"/></svg>Local Search Optimization for board and signage queries</li>
-        </ul>
-        <a id="akashLink" class="btn btn-navy mt-7" role="link" aria-disabled="true">Visit Live Site<svg class="icon" aria-hidden="true"><use href="#ext"/></svg></a>
+      <div class="reveal">
+        <h3 class="font-display text-3xl font-extrabold text-white">Akash Creation</h3>
+        <p class="mt-2 text-lg">Signage, printing and custom board designer in Kharadi, Pune</p>
+        <ul class="mt-6 divide-y divide-white/10 border-y border-white/10"><li class="flex gap-3 py-3"><svg class="icon mt-0.5 neon" aria-hidden="true"><use href="#check"/></svg>Custom UI Design</li><li class="flex gap-3 py-3"><svg class="icon mt-0.5 neon" aria-hidden="true"><use href="#check"/></svg>Fast Production Deployment</li><li class="flex gap-3 py-3"><svg class="icon mt-0.5 neon" aria-hidden="true"><use href="#check"/></svg>Custom Domain DNS &amp; SSL</li><li class="flex gap-3 py-3"><svg class="icon mt-0.5 neon" aria-hidden="true"><use href="#check"/></svg>Google Search Console Indexing</li><li class="flex gap-3 py-3"><svg class="icon mt-0.5 neon" aria-hidden="true"><use href="#check"/></svg>Local Search Optimization for board and signage queries</li></ul>
+        <a id="akashLink" class="btn mt-7 bg-amber-400 text-navy" role="link" aria-disabled="true">Visit the live site<svg class="icon" aria-hidden="true"><use href="#ext"/></svg></a>
       </div>
-    </article>
+    </div>
   </div>
 </section>
 
@@ -353,7 +247,7 @@ and change twitter:card to summary_large_image -->
 <section id="demos" class="bg-white py-20 lg:py-28">
   <div class="mx-auto max-w-6xl px-5">
     <div class="reveal max-w-2xl">
-      <h2 class="font-display text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">See how your kind of business could look</h2>
+      <h2 class="font-display text-4xl font-extrabold tracking-tight text-navy sm:text-5xl">See how your kind of business could look</h2>
       <p class="mt-4 text-lg">Pick an industry. These are sample designs with made-up business names; yours is built around your own photos and services.</p>
     </div>
     <div role="tablist" aria-label="Industry demos" id="tabs" class="reveal mt-8 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap"></div>
@@ -365,7 +259,7 @@ and change twitter:card to summary_large_image -->
 <section id="services" class="bg-mist py-20 lg:py-28">
   <div class="mx-auto max-w-6xl px-5">
     <div class="reveal max-w-2xl">
-      <h2 class="font-display text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">What you get, by the size of your launch</h2>
+      <h2 class="font-display text-4xl font-extrabold tracking-tight text-navy sm:text-5xl">What you get, by the size of your launch</h2>
       <p class="mt-4 text-lg">Start with what you need today. You can move up as the business grows.</p>
     </div>
     <div class="mt-12 grid gap-6 lg:grid-cols-3 lg:items-stretch">
@@ -409,30 +303,15 @@ and change twitter:card to summary_large_image -->
 </section>
 
 <!-- ============ PROCESS ============ -->
-<section id="process" class="bg-white py-20 lg:py-28">
-  <div class="mx-auto max-w-6xl px-5">
-    <h2 class="reveal max-w-2xl font-display text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">Five steps from first message to live website</h2>
-    <ol class="reveal mt-12 lg:grid lg:grid-cols-5">
-      <li class="step flex gap-5 pb-9 lg:block lg:pb-0 lg:pr-6">
-        <span class="relative grid h-12 w-12 shrink-0 place-items-center rounded-full bg-navy font-display text-lg font-extrabold text-amber-400">1</span>
-        <div class="lg:mt-5"><h3 class="font-display text-lg font-bold text-navy">Send your details</h3><p class="mt-2 leading-relaxed">Business name, shop photos, services and phone number, all on WhatsApp.</p></div>
-      </li>
-      <li class="step flex gap-5 pb-9 lg:block lg:pb-0 lg:pr-6">
-        <span class="relative grid h-12 w-12 shrink-0 place-items-center rounded-full bg-navy font-display text-lg font-extrabold text-amber-400">2</span>
-        <div class="lg:mt-5"><h3 class="font-display text-lg font-bold text-navy">Review the preview</h3><p class="mt-2 leading-relaxed">Open a clickable preview link on your phone and desktop, and tell us what to change.</p></div>
-      </li>
-      <li class="step flex gap-5 pb-9 lg:block lg:pb-0 lg:pr-6">
-        <span class="relative grid h-12 w-12 shrink-0 place-items-center rounded-full bg-navy font-display text-lg font-extrabold text-amber-400">3</span>
-        <div class="lg:mt-5"><h3 class="font-display text-lg font-bold text-navy">Connect your domain</h3><p class="mt-2 leading-relaxed">We set up your custom domain, DNS records and SSL certificate.</p></div>
-      </li>
-      <li class="step flex gap-5 pb-9 lg:block lg:pb-0 lg:pr-6">
-        <span class="relative grid h-12 w-12 shrink-0 place-items-center rounded-full bg-navy font-display text-lg font-extrabold text-amber-400">4</span>
-        <div class="lg:mt-5"><h3 class="font-display text-lg font-bold text-navy">Tell Google</h3><p class="mt-2 leading-relaxed">We submit your XML sitemap to Search Console and link your Google Business Profile.</p></div>
-      </li>
-      <li class="step flex gap-5 lg:block">
-        <span class="relative grid h-12 w-12 shrink-0 place-items-center rounded-full bg-saffron font-display text-lg font-extrabold text-navy">5</span>
-        <div class="lg:mt-5"><h3 class="font-display text-lg font-bold text-navy">Go live</h3><p class="mt-2 leading-relaxed">You get full ownership handover, with ongoing edits if you want them.</p></div>
-      </li>
+<section id="process" class="bg-white py-20 lg:py-32">
+  <div class="wrap">
+    <h2 class="reveal max-w-3xl font-display text-4xl font-extrabold tracking-tight text-navy sm:text-6xl">From first message to live website</h2>
+    <ol class="stack mt-12">
+      <li class="c1" style="--n:0"><div><span class="no">Step 1 of 5</span><h3>Send your details</h3><p>Business name, shop photos, services and phone number, all on WhatsApp.</p></div><div class="vis" aria-hidden="true"><span class="bub me">Here are my shop photos</span><span class="bub me">Name, services and number too</span><span class="bub">Got it. We'll start designing.</span></div></li>
+      <li class="c2" style="--n:1"><div><span class="no">Step 2 of 5</span><h3>Review the preview</h3><p>Open a clickable preview link on your phone and desktop, and tell us what to change.</p></div><div class="vis" aria-hidden="true"><span class="pane"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>Your preview link is ready</span><span class="bub me">Can the photo be bigger?</span><span class="bub">Done. Refresh the link.</span></div></li>
+      <li class="c3" style="--n:2"><div><span class="no">Step 3 of 5</span><h3>Connect your domain</h3><p>We set up your custom domain, DNS records and SSL certificate.</p></div><div class="vis" aria-hidden="true"><span class="pane"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg>https://yourshop.in</span><span class="pane"><svg class="icon" aria-hidden="true"><use href="#check"/></svg>DNS records</span><span class="pane"><svg class="icon" aria-hidden="true"><use href="#check"/></svg>SSL certificate</span></div></li>
+      <li class="c4" style="--n:3"><div><span class="no">Step 4 of 5</span><h3>Tell Google</h3><p>We submit your XML sitemap to Search Console and link your Google Business Profile.</p></div><div class="vis" aria-hidden="true"><span class="pane"><svg class="icon" aria-hidden="true"><use href="#search"/></svg>your shop name pune</span><span class="pane"><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Sitemap submitted</span><span class="pane"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Business Profile linked</span></div></li>
+      <li class="c5" style="--n:4"><div><span class="no">Step 5 of 5</span><h3>Go live</h3><p>You get full ownership handover, with ongoing edits if you want them.</p></div><div class="vis" aria-hidden="true"><span class="pane"><svg class="icon" aria-hidden="true"><use href="#key"/></svg>The website is yours</span><span class="pane"><svg class="icon" aria-hidden="true"><use href="#wa"/></svg>Enquiries come to your WhatsApp</span></div></li>
     </ol>
   </div>
 </section>
@@ -441,7 +320,7 @@ and change twitter:card to summary_large_image -->
 <section id="faq" class="bg-mist py-20 lg:py-28">
   <div class="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-[1fr_1.7fr]">
     <div class="reveal">
-      <h2 class="font-display text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">Questions owners ask us</h2>
+      <h2 class="font-display text-4xl font-extrabold tracking-tight text-navy sm:text-5xl">Questions owners ask us</h2>
       <p class="mt-4 text-lg">Have a different one? Ask on WhatsApp, in Marathi, Hindi or English.</p>
     </div>
     <div class="reveal divide-y divide-slate-200 border-y border-slate-200" id="faqList">
@@ -470,10 +349,11 @@ and change twitter:card to summary_large_image -->
 </section>
 
 <!-- ============ CONTACT ============ -->
-<section id="contact" class="hero relative overflow-hidden py-20 text-slate-300 lg:py-28">
+<section id="contact" class="contact py-20 lg:py-32">
+  <div class="rise" aria-hidden="true"></div>
   <div class="relative mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-2 lg:gap-16">
     <div class="reveal">
-      <h2 class="font-display text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">Your Business, Live on Google in 7 Days.</h2>
+      <h2 class="font-display text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-6xl">Let's open <span id="contactName">your shop</span> online.</h2>
       <p class="mt-6 max-w-md text-lg leading-relaxed">Tell us four things and we'll prepare a free sample preview for your business. No commitment until you've seen it.</p>
       <p class="mt-8 text-[15px]">Prefer email?<br><a data-email href="mailto:hello@aarambhdigital.in" class="text-lg font-semibold text-white underline decoration-saffron decoration-2 underline-offset-4">hello@aarambhdigital.in</a></p>
     </div>
@@ -533,13 +413,13 @@ and change twitter:card to summary_large_image -->
 </main>
 
 <!-- ============ FOOTER ============ -->
-<footer class="border-t border-white/10 bg-navy pb-28 pt-14 text-slate-300">
+<footer class="overflow-hidden bg-navy pb-24 pt-14 text-slate-300">
   <div class="mx-auto max-w-6xl px-5">
     <div class="flex flex-col gap-10 lg:flex-row lg:justify-between">
       <div>
         <div class="flex items-center gap-3"><svg class="h-11 w-11" aria-hidden="true"><use href="#mark"/></svg><span class="font-display text-xl font-extrabold text-white">Aarambh Digital</span></div>
         <p lang="mr" class="mt-5 font-mr text-lg font-medium leading-relaxed text-amber-400">तुमचा व्यवसाय, आता ऑनलाइन आणि Google वर.</p>
-        <p class="mt-2">Founded by Rishikesh Kailas Bansode. Pune, Maharashtra.</p>
+        <p class="mt-2">Founded by Rishi. Pune, Maharashtra.</p>
       </div>
       <nav aria-label="Footer" class="grid grid-cols-2 gap-x-12 text-[15px] font-medium sm:grid-cols-3">
         <a class="py-2.5 hover:text-white" href="#work">Live Work</a>
@@ -550,11 +430,13 @@ and change twitter:card to summary_large_image -->
         <a class="py-2.5 hover:text-white" href="#contact">Contact</a>
       </nav>
     </div>
+    <p class="big-word" lang="mr" aria-hidden="true">आरंभ</p>
+    <p class="text-center text-lg">Aarambh means beginning.</p>
     <p class="mt-10 border-t border-white/10 pt-6 text-sm">© <span id="year">2026</span> Aarambh Digital. All rights reserved.</p>
   </div>
 </footer>
 
-<a href="#contact" id="float" data-wa="Hi Aarambh Digital, I'd like a free sample preview for my business." aria-label="Get a Free Sample on WhatsApp" class="float btn-wa fixed bottom-5 right-5 z-30 grid h-14 w-14 place-items-center rounded-full shadow-xl ring-2 ring-white/70 transition-colors">
+<a href="#contact" id="float" data-wa="Hi Aarambh Digital, I'd like a free sample preview for my business." aria-label="Get a Free Sample on WhatsApp" class="float btn-wa fixed bottom-5 right-5 z-30 grid h-14 w-14 place-items-center rounded-full shadow-xl ring-2 ring-white/70">
   <svg class="h-7 w-7" aria-hidden="true"><use href="#wa"/></svg>
   <span class="tip absolute right-full mr-3 whitespace-nowrap rounded-lg bg-navy px-3 py-2 text-sm font-semibold text-white ring-1 ring-white/20" aria-hidden="true">Get a Free Sample</span>
 </a>
@@ -609,26 +491,13 @@ document.addEventListener('keydown', e => {
 });
 matchMedia('(min-width: 1024px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
 
-/* ---- Before / After ---- */
-const stage = $('#stage');
-let touched = false;
-function setStage(state) {
-  stage.dataset.state = state;
-  $$('[data-set]').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === state));
-}
-$$('[data-set]').forEach(b => b.addEventListener('click', () => { touched = true; setStage(b.dataset.set); }));
-if (!calm) {               // one sunrise on load, then the visitor is in control
-  setStage('before');
-  setTimeout(() => { if (!touched) setStage('after'); }, 2200);
-}
-
 /* ---- Industry demos ---- */
 const DEMOS = [
   { name: 'Signage & Printing', biz: 'Shree Sign Studio', url: 'yoursignshop.in', head: 'Your shop deserves a board people stop for.',
     chips: ['LED boards', 'Flex printing', 'Acrylic letters', 'Vehicle branding'],
     snip: ['Shree Sign Studio | Shop Boards in Pune', 'LED boards, flex printing and acrylic letters. Send your shop photo on WhatsApp for a design.'],
     css: '--bg:#1C1917;--ink:#FAFAF9;--acc:#FACC15', flip: false, serif: false,
-    art: `<rect y="-200" width="400" height="700" fill="#292524"/><rect x="40" y="60" width="320" height="76" rx="6" fill="#FACC15"/><text x="200" y="110" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="34" fill="#1C1917">SHREE SIGNS</text><path d="M80 60V34M200 60V34M320 60V34" stroke="#78716C" stroke-width="4"/><path d="M66 34h28l8 14H58zM186 34h28l8 14h-44zM306 34h28l8 14h-44z" fill="#A8A29E"/><rect x="56" y="156" width="176" height="110" fill="#FDE68A" opacity=".85"/><path d="M144 156v110" stroke="#292524" stroke-width="5"/><rect x="254" y="156" width="90" height="144" fill="#57534E"/><circle cx="330" cy="232" r="5" fill="#FACC15"/><rect y="288" width="400" height="212" fill="#0C0A09"/>` },
+    art: `<rect y="-200" width="400" height="700" fill="#292524"/><rect x="40" y="60" width="320" height="76" rx="6" fill="#FACC15"/><text x="200" y="110" text-anchor="middle" font-family="Anek Latin,sans-serif" font-weight="800" font-size="34" fill="#1C1917">SHREE SIGNS</text><path d="M80 60V34M200 60V34M320 60V34" stroke="#78716C" stroke-width="4"/><path d="M66 34h28l8 14H58zM186 34h28l8 14h-44zM306 34h28l8 14h-44z" fill="#A8A29E"/><rect x="56" y="156" width="176" height="110" fill="#FDE68A" opacity=".85"/><path d="M144 156v110" stroke="#292524" stroke-width="5"/><rect x="254" y="156" width="90" height="144" fill="#57534E"/><circle cx="330" cy="232" r="5" fill="#FACC15"/><rect y="288" width="400" height="212" fill="#0C0A09"/>` },
   { name: 'Salon & Grooming', biz: 'Kesari Salon', url: 'yoursalon.in', head: 'Walk in tired. Walk out glowing.',
     chips: ['Haircut & styling', 'Beard grooming', 'Bridal makeup', 'Facials'],
     snip: ['Kesari Salon | Hair & Beauty in Pune', 'Haircuts, grooming, facials and bridal makeup. Book your slot on WhatsApp.'],
@@ -683,7 +552,7 @@ function pickDemo(i, animate = true) {
   clearTimeout(demoTimer);
   if (!animate || calm) return renderDemo(DEMOS[i]);
   panel.classList.add('swap');
-  demoTimer = setTimeout(() => { renderDemo(DEMOS[i]); panel.classList.remove('swap'); }, 180);
+  demoTimer = setTimeout(() => { renderDemo(DEMOS[i]); panel.classList.remove('swap'); }, 260);
 }
 tabBtns.forEach((b, i) => {
   b.addEventListener('click', () => pickDemo(i));
@@ -746,12 +615,14 @@ form.addEventListener('submit', e => {
   if (bad.length) return $('#' + bad[0]).focus();
   const v = id => $('#' + id).value.trim();
   const category = v('category') === 'Other' ? v('other') : v('category');
-  const text = `Hi Aarambh Digital, I'd like a free sample preview for my business.\n\nName: ${v('name')}\nBusiness category: ${category}\nPhone / WhatsApp: +91 ${cleanPhone(v('tel'))}\nScope interest: ${v('scope')}`;
+  const shop = v('shopName');
+  const text = `Hi Aarambh Digital, I'd like a free sample preview for my business.\n\nName: ${v('name')}${shop ? `\nShop name: ${shop}` : ''}\nBusiness category: ${category}\nPhone / WhatsApp: +91 ${cleanPhone(v('tel'))}\nScope interest: ${v('scope')}`;
   $('#msg').value = text;
   $('#reopen').href = waUrl(text);
   $('#copyStatus').textContent = '';
   form.hidden = true; done.hidden = false;
   $('#doneTitle').focus();
+  window.petals?.();
   window.open(waUrl(text), '_blank', 'noopener');
   saveLead({ id: leadId, name: v('name'), category, phone: cleanPhone(v('tel')), scope: v('scope'), website: v('website') });
 });
@@ -764,6 +635,12 @@ $('#copy').addEventListener('click', async () => {
   $('#copyStatus').textContent = ok ? 'Message copied. Paste it into WhatsApp.' : 'Copy was blocked. The message is selected, so you can copy it yourself.';
 });
 
+/* ---- Headings arrive word by word ---- */
+if (!calm) $$('h2.reveal, .reveal > h2').forEach(el => {
+  if (el.querySelector('span')) return;
+  el.innerHTML = el.textContent.trim().split(/\s+/).map((w, i) => `<span class="w"><i style="--i:${i}">${esc(w)}</i></span>`).join(' ');
+});
+
 /* ---- Scroll reveal ---- */
 if (calm || !('IntersectionObserver' in window)) {
   $$('.reveal').forEach(el => el.classList.add('seen'));
@@ -774,5 +651,6 @@ if (calm || !('IntersectionObserver' in window)) {
   $$('.reveal').forEach(el => io.observe(el));
 }
 </script>
+<script src="motion.js"></script>
 </body>
 </html>
